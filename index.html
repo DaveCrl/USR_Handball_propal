@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispositif Digital — USR Handball</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+        :root {
+            --rouge: #C8232B;
+            --jaune: #F5C400;
+            --anthracite: #1A1D22;
+            --gris: #2E3138;
+            --gris-clair: #F4F4F2;
+            --blanc: #FFFFFF;
+            --texte: #2E3138;
+            --texte-doux: #5A5F6B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--blanc);
+            color: var(--texte);
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--anthracite);
+            color: var(--blanc);
+            padding: 48px 60px 40px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--jaune);
+            color: var(--anthracite);
+            font-family: 'Syne', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--blanc);
+        }
+
+        header h1 span {
+            color: var(--jaune);
+        }
+
+        header p.subtitle {
+            margin-top: 14px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 14px;
+            max-width: 440px;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.8;
+            white-space: nowrap;
+        }
+
+        .header-meta strong {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+        }
+
+        /* ── BARRE ROUGE ── */
+        .barre-rouge {
+            height: 5px;
+            background: linear-gradient(90deg, var(--rouge) 60%, var(--jaune));
+        }
+
+        /* ── LAYOUT ── */
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 64px 40px 80px;
+        }
+
+        /* ── SECTION ── */
+        section {
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--rouge);
+            margin-bottom: 10px;
+        }
+
+        section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--anthracite);
+            margin-bottom: 20px;
+            line-height: 1.25;
+        }
+
+        section p {
+            color: var(--texte-doux);
+            max-width: 640px;
+            margin-bottom: 14px;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid #E5E5E2;
+            margin-bottom: 64px;
+        }
+
+        /* ── CARDS ── */
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .card {
+            background: var(--gris-clair);
+            border-radius: 8px;
+            padding: 24px 22px;
+            border-left: 3px solid transparent;
+            transition: border-color .2s;
+        }
+
+        .card:hover {
+            border-color: var(--rouge);
+        }
+
+        .card-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--anthracite);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: var(--texte-doux);
+            margin: 0;
+        }
+
+        /* ── TWO COLUMNS ── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .col-block {
+            border-radius: 8px;
+            padding: 28px 24px;
+        }
+
+        .col-block.actif {
+            background: var(--anthracite);
+            color: var(--blanc);
+        }
+
+        .col-block.passif {
+            background: var(--gris-clair);
+        }
+
+        .col-block h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .col-block.actif h3 {
+            color: var(--jaune);
+        }
+
+        .col-block.passif h3 {
+            color: var(--rouge);
+        }
+
+        .col-block .col-sub {
+            font-size: 12px;
+            margin-bottom: 16px;
+            opacity: .55;
+        }
+
+        .col-block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .col-block ul li {
+            font-size: 13px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .col-block.passif ul li {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            color: var(--texte-doux);
+        }
+
+        .col-block ul li::before {
+            content: '—';
+            flex-shrink: 0;
+            opacity: .4;
+            font-size: 12px;
+        }
+
+        /* ── LIENS OFFICIELS ── */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .link-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--gris-clair);
+            border-radius: 8px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--texte);
+            border: 1px solid transparent;
+            transition: border-color .2s, background .2s;
+        }
+
+        .link-row:hover {
+            border-color: var(--rouge);
+            background: #fff;
+        }
+
+        .link-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: var(--rouge);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .link-text {
+            flex: 1;
+        }
+
+        .link-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--anthracite);
+        }
+
+        .link-text span {
+            font-size: 12px;
+            color: var(--texte-doux);
+        }
+
+        .link-arrow {
+            font-size: 16px;
+            color: var(--rouge);
+            opacity: .5;
+        }
+
+        /* ── CADRE ── */
+        .cadre-box {
+            background: var(--anthracite);
+            border-radius: 10px;
+            padding: 36px 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            margin-top: 24px;
+        }
+
+        .cadre-item {
+            padding: 0 24px;
+            border-right: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .cadre-item:first-child {
+            padding-left: 0;
+        }
+
+        .cadre-item:last-child {
+            border-right: none;
+        }
+
+        .cadre-item .num {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--jaune);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .cadre-item .label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .45);
+            font-weight: 500;
+        }
+
+        .cadre-item .desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .65);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* ── NOTE IMPORTANTE ── */
+        .note {
+            margin-top: 28px;
+            background: #fff5d6;
+            border-left: 3px solid var(--jaune);
+            border-radius: 0 6px 6px 0;
+            padding: 16px 20px;
+            font-size: 13px;
+            color: var(--texte);
+            line-height: 1.6;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--gris-clair);
+            border-top: 1px solid #E5E5E2;
+            padding: 28px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--texte-doux);
+        }
+
+        footer strong {
+            color: var(--anthracite);
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                padding: 32px 24px;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+
+            .cards,
+            .two-col,
+            .cadre-box {
+                grid-template-columns: 1fr;
+            }
+
+            .cadre-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+                padding: 16px 0;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 8px;
+                padding: 24px;
+                text-align: center;
+            }
+        }
+
+        @media print {
+            header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .col-block.actif {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .cadre-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .barre-rouge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            a {
+                color: var(--rouge) !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <div class="tag">USR Handball — Proposition Digitale</div>
+            <h1>Ce qui pourrait être mis en place<br><span>et comment ça vous aide.</span></h1>
+            <p class="subtitle">Un point simple sur les outils digitaux proposés pour le club — à quoi ils servent, ce
+                qu'ils apportent, et ce qui demande une action de votre part.</p>
+        </div>
+        <div class="header-meta">
+            <strong>Unité Sainte-Rose Handball</strong>
+            22 Cité des Fonctionnaires<br>
+            Sainte-Rose · Guadeloupe · 97115<br>
+            Saison 2025–2026 · Avril 2026
+        </div>
+    </header>
+    <div class="barre-rouge"></div>
+
+    <main>
+
+        <!-- SECTION 1 — PROPOSITIONS -->
+        <section>
+            <div class="section-label">Ce qui est proposé</div>
+            <h2>Quatre éléments concrets pour le club</h2>
+            <p>Chaque élément a un rôle précis. L'idée est de donner au club une base utile et durable, sans
+                complication.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Site web du club</h3>
+                    <p>Une page officielle pour présenter le club, les équipes, et donner les informations essentielles
+                        aux joueurs et aux parents.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📍</div>
+                    <h3>Fiche Google</h3>
+                    <p>Quand quelqu'un cherche "handball Sainte-Rose" sur Google, le club apparaît avec les bonnes
+                        informations directement.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Visuels de communication</h3>
+                    <p>Des modèles prêts à l'emploi pour annoncer des matchs, des événements ou des informations
+                        importantes.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Structure de l'information</h3>
+                    <p>Les informations du club (équipes, coachs, inscriptions) organisées clairement, dans un format
+                        réutilisable d'une saison à l'autre.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 2 — CE QUE ÇA FAIT -->
+        <section>
+            <div class="section-label">Utilité concrète</div>
+            <h2>Pourquoi c'est utile pour le club</h2>
+            <p>Ces outils servent des personnes différentes, pour des besoins différents. Voici ce que ça change en
+                pratique.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">👨‍👩‍👧</div>
+                    <h3>Pour les parents</h3>
+                    <p>Ils trouvent les horaires, les contacts et les infos d'inscription en un seul endroit, sans avoir
+                        à contacter quelqu'un.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏃</div>
+                    <h3>Pour les joueurs</h3>
+                    <p>Le calendrier des matchs, les infos des équipes et les actualités sont accessibles facilement, à
+                        tout moment.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Pour les partenaires</h3>
+                    <p>Une présence sérieuse et organisée rassure. Le club est plus crédible aux yeux de futurs sponsors
+                        ou institutions.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📢</div>
+                    <h3>Pour les encadrants</h3>
+                    <p>Moins de messages répétitifs à envoyer. Les informations importantes sont publiées une fois et
+                        accessibles partout.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 3 — ACTIF / PASSIF -->
+        <section>
+            <div class="section-label">Comment ça fonctionne</div>
+            <h2>Ce qui demande une action — ce qui fonctionne tout seul</h2>
+            <p>Tous les outils ne fonctionnent pas de la même manière. Il y en a qui ont besoin d'être animés, d'autres
+                qui restent utiles même sans intervention.</p>
+
+            <div class="two-col">
+                <div class="col-block actif">
+                    <h3>Nécessite une action de votre part</h3>
+                    <p class="col-sub">Depuis le site ou les réseaux sociaux du club</p>
+                    <ul>
+                        <li>Annoncer les prochains matchs</li>
+                        <li>Publier les résultats (la ligue les partage sur le site officiel sous 24 à 48h après le
+                            match)</li>
+                        <li>Informer d'un événement ou d'un changement</li>
+                        <li>Mettre à jour les horaires</li>
+                        <li>Partager des photos ou vidéos</li>
+                    </ul>
+                </div>
+                <div class="col-block passif">
+                    <h3>Fonctionne sans intervention</h3>
+                    <p class="col-sub">Une fois mis en place, reste utile</p>
+                    <ul>
+                        <li>Présence en ligne du club</li>
+                        <li>Apparition sur Google et Maps</li>
+                        <li>Informations disponibles à tout moment</li>
+                        <li>Image sérieuse pour les partenaires</li>
+                        <li>Point d'entrée pour les nouveaux joueurs</li>
+                        <li>Base utilisable d'une saison à l'autre</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 4 — LIENS OFFICIELS -->
+        <section>
+            <div class="section-label">Sources officielles</div>
+            <h2>Les liens utiles pour le club</h2>
+            <p>Pour les calendriers, résultats et classements, les informations officielles sont sur les sites de la
+                fédération. Voici les liens directs — pas besoin de chercher.</p>
+
+            <div class="links-grid">
+                <a class="link-row" href="https://guadeloupe.ffhandball.fr" target="_blank" rel="noopener">
+                    <div class="link-icon">🏆</div>
+                    <div class="link-text">
+                        <strong>Ligue Handball Guadeloupe</strong>
+                        <span>Calendriers, résultats et classements des championnats régionaux</span>
+                    </div>
+                    <div class="link-arrow">→</div>
+                </a>
+
+                <a class="link-row" href="https://www.ffhandball.fr/competitions/" target="_blank" rel="noopener">
+                    <div class="link-icon">📊</div>
+                    <div class="link-text">
+                        <strong>FFHandball — Compétitions</strong>
+                        <span>Site officiel de la Fédération Française de Handball</span>
+                    </div>
+                    <div class="link-arrow">→</div>
+                </a>
+
+                <div class="link-row">
+                    <div class="link-icon">📝</div>
+                    <div class="link-text">
+                        <strong>Inscriptions en ligne</strong>
+                        <span>Via HelloAsso, intégré directement depuis le site du club ou depuis des annuaires
+                            sportifs</span>
+                    </div>
+                </div>
+
+                <div class="link-row">
+                    <div class="link-icon">📍</div>
+                    <div class="link-text">
+                        <strong>Google Business — Fiche club</strong>
+                        <span>Pour mettre à jour les horaires, photos et informations de contact</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                💡 <strong>Recommandation :</strong> Pour les résultats et classements, il n'est pas utile de les
+                dupliquer sur le site du club. Un simple lien vers le site officiel de la Ligue Guadeloupe suffit — et
+                l'information sera toujours à jour.
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 5 — CADRE -->
+        <section>
+            <div class="section-label">Cadre de la prestation</div>
+            <h2>Ce qui est prévu — et ce qui ne l'est pas</h2>
+            <p>Pour éviter tout malentendu, voici ce que couvre cette mise en place et ce qui se passera ensuite.</p>
+
+            <div class="cadre-box">
+                <div class="cadre-item">
+                    <span class="num">1</span>
+                    <span class="label">Mois de mise en place</span>
+                    <p class="desc">À partir de la signature du contrat. Correspond à la fin de saison.</p>
+                </div>
+                <div class="cadre-item">
+                    <span class="num">4</span>
+                    <span class="label">Éléments livrés</span>
+                    <p class="desc">Site, fiche Google, visuels de base, structure des contenus.</p>
+                </div>
+                <div class="cadre-item">
+                    <span class="num">0</span>
+                    <span class="label">Suite automatique</span>
+                    <p class="desc">Pas de maintenance ni de suivi long terme inclus dans cette prestation.</p>
+                </div>
+            </div>
+
+            <div class="note">
+                💡 <strong>Pour information :</strong> Ce type de mise en place correspond généralement à un travail
+                représentant plusieurs centaines d'euros, mais l'objectif ici est de proposer une base utile et
+                accessible pour le club.
+            </div>
+
+            <div class="note" style="margin-top:12px;">
+                ⚠️ <strong>Important :</strong> Tout ce qui est mis en place reste la propriété du club après
+                validation. Si une évolution, une mise à jour ou un accompagnement supplémentaire est souhaité, il fera
+                l'objet d'un accord séparé.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <strong>Dispositif Digital — USR Handball</strong><br>
+            Sainte-Rose · Guadeloupe · Saison 2025–2026
+        </div>
+        <div style="text-align:right;">
+            Réalisé par Dave-Wilson Carmel<br>
+            Proposition initiale · Avril 2026
+        </div>
+    </footer>
+
+</body>
+
+</html>
